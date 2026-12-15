@@ -25,6 +25,13 @@ ipcMain.on('micro', (e, state) => {
   mini.on('closed', () => { mini = null; if (main && !main.isVisible()) app.quit(); });
   main.hide();
 });
+ipcMain.on('size', (e, scale) => {
+  if (!mini || e.sender !== mini.webContents) return;
+  const z = Number(scale);
+  if (!Number.isFinite(z)) return;
+  const factor = Math.max(0.7, Math.min(1.4, z));
+  mini.setSize(Math.round(340 * factor), Math.round(540 * factor));
+});
 ipcMain.on('full', (e, state) => {
   if (!main) return;
   main.show();
