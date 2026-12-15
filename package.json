@@ -1,11 +1,13 @@
+
 {
-  "name": "my-music",
+  "name": "aero-music-player",
+  "productName": "Aero Music Player",
   "version": "1.0.0",
-  "description": "My Music player",
+  "description": "Aero Music Player",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-packager . MyMusic --platform=win32 --arch=x64 --out=dist --overwrite --ignore=^/dist --ignore=^/build.bat --ignore=^/README.txt"
+    "dist": "electron-packager . \"Aero Music Player\" --platform=win32 --arch=x64 --out=dist --overwrite --icon=icon.ico --ignore=^/dist --ignore=^/build.bat --ignore=^/README.txt"
   },
   "devDependencies": {
     "electron": "^33.0.0",
