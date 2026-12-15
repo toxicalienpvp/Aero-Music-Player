@@ -5,7 +5,7 @@ let main = null, mini = null;
 
 function openMain() {
   main = new BrowserWindow({
-    width: 1100, height: 800, minWidth: 560, minHeight: 640, title: 'My Music',
+    width: 1100, height: 800, minWidth: 560, minHeight: 640, title: 'Aero Music Player',
     backgroundColor: '#3ea6f2', autoHideMenuBar: true, webPreferences: web
   });
   main.loadFile('index.html');
@@ -18,7 +18,7 @@ ipcMain.on('micro', (e, state) => {
   mini = new BrowserWindow({
     width: 340, height: 540, frame: false, transparent: true, hasShadow: false,
     resizable: false, maximizable: false, fullscreenable: false, alwaysOnTop: true,
-    title: 'My Music', webPreferences: web
+    title: 'Aero Music Player', webPreferences: web
   });
   mini.loadFile('index.html', { query: { micro: '1' } });
   mini.webContents.once('did-finish-load', () => mini && mini.webContents.send('state', state));
