@@ -26,15 +26,16 @@ jobs:
 
       - name: Package Windows app
         run: npm run dist
-
+     
       - name: Create downloadable ZIP
         shell: pwsh
-        run: Compress-Archive -Path "dist/MyMusic-win32-x64/*" -DestinationPath "MyMusic-win32-x64.zip" -Force
+        run: Compress-Archive -Path "dist/Aero Music Player-win32-x64/*" -DestinationPath "Aero-Music-Player-win32-x64.zip" -Force
 
       - name: Upload Windows app
         uses: actions/upload-artifact@v4
         with:
-          name: MyMusic-win32-x64
-          path: MyMusic-win32-x64.zip
+          name: Aero-Music-Player
+          path: Aero-Music-Player-win32-x64.zip
           if-no-files-found: error
           retention-days: 14
+
